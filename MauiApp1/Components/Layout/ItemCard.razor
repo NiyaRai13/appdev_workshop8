@@ -1,0 +1,31 @@
+﻿<div class="card item-card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Name</h5>
+        <p class="card-text"><strong>Ingredients:</strong> @Ingredients</p>
+        <p class="card-text"><strong>Price:</strong> $@Price.ToString("F2")</p>
+    </div>
+</div>
+
+<style>
+    .item-card {
+        border: 2px solid #007bff;
+        border-radius: 10px;
+        transition: transform 0.3s;
+    }
+
+    .item-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+</style>
+
+@code {
+    [Parameter]
+    public string Name { get; set; }
+
+    [Parameter]
+    public string Ingredients { get; set; }
+
+    [Parameter]
+    public decimal Price { get; set; }
+}

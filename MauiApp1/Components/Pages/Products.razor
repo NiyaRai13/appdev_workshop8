@@ -1,0 +1,56 @@
+﻿@page "/products"
+@layout ProductLayout
+
+<h2 class="mb-4">Our Products</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in products)
+    {
+        <div class="col">
+            <ProductCard 
+                ProductName="@product.Item1" 
+                Price="@product.Item2" 
+                ImageUrl="@product.Item3" 
+                LikesCount="@product.Item4" 
+                OnLike="HandleLike" />
+        </div>
+    }
+</div>
+
+@code {
+    // Using Tuple to store product data without creating a model class
+    private List<(string, decimal, string, int)> products = new()
+    {
+        ("Laptop Pro X1", 1299.99M, "https://picsum.photos/300/200?random=1", 42),
+        ("Smartphone Ultra", 899.99M, "https://picsum.photos/300/200?random=2", 87),
+        ("Wireless Headphones", 249.99M, "https://picsum.photos/300/200?random=3", 56),
+        ("Gaming Monitor", 549.99M, "https://picsum.photos/300/200?random=4", 23),
+        ("Smart Watch", 329.99M, "https://picsum.photos/300/200?random=5", 78)
+    };
+
+    // Alternative approach using anonymous types (though less type-safe)
+    private void HandleLike(int newLikeCount)
+    {
+        // You can handle like updates here if needed
+        Console.WriteLine($"New like count: {newLikeCount}");
+    }
+
+    // Alternative approach with Dictionary
+    private List<Dictionary<string, object>> alternativeProducts = new()
+    {
+        new Dictionary<string, object>
+        {
+            { "Name", "Digital Camera" },
+            { "Price", 599.99M },
+            { "Image", "https://picsum.photos/300/200?random=6" },
+            { "Likes", 34 }
+        },
+        new Dictionary<string, object>
+        {
+            { "Name", "Bluetooth Speaker" },
+            { "Price", 129.99M },
+            { "Image", "https://picsum.photos/300/200?random=7" },
+            { "Likes", 45 }
+        }
+    };
+}

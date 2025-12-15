@@ -1,0 +1,51 @@
+﻿@page "/foodmenu"
+
+<h2>Food Menu</h2>
+
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="SortByName">
+        Sort by Name
+    </button>
+    <button class="btn btn-primary" @onclick="SortByPrice">
+        Sort by Price
+    </button>
+</div>
+
+<div class="row">
+    @foreach (var item in foodItems)
+    {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <ItemCard Name="@item.Name"
+                      Ingredients="@item.Ingredients"
+                      Price="@item.Price" />
+        </div>
+    }
+</div>
+
+@code {
+    private List<FoodItem> foodItems = new List<FoodItem>
+    {
+        new FoodItem { Name = "Margherita Pizza", Ingredients = "Tomato, Mozzarella, Basil", Price = 12.99M },
+        new FoodItem { Name = "Caesar Salad", Ingredients = "Lettuce, Croutons, Parmesan", Price = 8.99M },
+        new FoodItem { Name = "Spaghetti Carbonara", Ingredients = "Pasta, Eggs, Pancetta", Price = 14.99M },
+        new FoodItem { Name = "Cheeseburger", Ingredients = "Beef, Cheese, Lettuce, Tomato", Price = 10.99M },
+        new FoodItem { Name = "Chocolate Cake", Ingredients = "Chocolate, Flour, Eggs, Sugar", Price = 6.99M }
+    };
+
+    public class FoodItem
+    {
+        public string Name { get; set; }
+        public string Ingredients { get; set; }
+        public decimal Price { get; set; }
+    }
+
+    private void SortByName()
+    {
+        foodItems = foodItems.OrderBy(item => item.Name).ToList();
+    }
+
+    private void SortByPrice()
+    {
+        foodItems = foodItems.OrderBy(item => item.Price).ToList();
+    }
+}

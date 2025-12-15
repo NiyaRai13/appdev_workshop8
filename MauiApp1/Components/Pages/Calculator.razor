@@ -1,0 +1,197 @@
+﻿@page "/calculator"
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Simple Calculator</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Input Fields -->
+                    <div class="mb-4">
+                        <div class="form-group mb-3">
+                            <label for="firstNumber" class="form-label fw-bold">First Number</label>
+                            <input type="number"
+                                   class="form-control form-control-lg"
+                                   id="firstNumber"
+                                   @bind="firstNumber"
+                                   @bind:event="oninput"
+                                   placeholder="Enter first number">
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="secondNumber" class="form-label fw-bold">Second Number</label>
+                            <input type="number"
+                                   class="form-control form-control-lg"
+                                   id="secondNumber"
+                                   @bind="secondNumber"
+                                   @bind:event="oninput"
+                                   placeholder="Enter second number">
+                        </div>
+                    </div>
+
+                    <!-- Operation Buttons -->
+                    <div class="mb-4">
+                        <h5 class="mb-3">Select Operation:</h5>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <button class="btn btn-success w-100 py-3"
+                                        @onclick="Add">
+                                    <i class="bi bi-plus-circle"></i> Add (+)
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-danger w-100 py-3"
+                                        @onclick="Subtract">
+                                    <i class="bi bi-dash-circle"></i> Subtract (-)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button class="btn btn-warning w-100 py-3"
+                                        @onclick="Multiply">
+                                    <i class="bi bi-x-circle"></i> Multiply (×)
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-info w-100 py-3 text-white"
+                                        @onclick="Divide">
+                                    <i class="bi bi-slash-circle"></i> Divide (÷)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Display -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h4 class="mb-2">Calculation Result:</h4>
+                        <div class="display-result text-center p-3 bg-white border rounded">
+                            <span class="fs-1 fw-bold text-primary">
+                                @if (double.IsNaN(result))
+                                {
+                                    <span class="text-danger">Cannot divide by zero!</span>
+                                }
+                                else
+                                {
+                                    @result.ToString("F2")
+                                }
+                            </span>
+                        </div>
+                        <div class="mt-2 text-muted">
+                            <small>@GetOperationText()</small>
+                        </div>
+                    </div>
+
+                    <!-- Clear Button -->
+                    <div class="mt-4 text-center">
+                        <button class="btn btn-outline-secondary"
+                                @onclick="ClearAll">
+                            <i class="bi bi-arrow-clockwise"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-footer text-muted">
+                    <small>Two-way data binding example with event handling</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .display-result {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-control-lg {
+        font-size: 1.1rem;
+        padding: 0.75rem;
+    }
+
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    button {
+        transition: all 0.2s ease;
+    }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+</style>
+
+@code {
+    // Two-way data bound variables
+    private double firstNumber = 0;
+    private double secondNumber = 0;
+    private double result = 0;
+    private string lastOperation = "";
+
+    // Event handlers for button clicks
+    private void Add()
+    {
+        result = firstNumber + secondNumber;
+        lastOperation = "add";
+        StateHasChanged();
+    }
+
+    private void Subtract()
+    {
+        result = firstNumber - secondNumber;
+        lastOperation = "subtract";
+        StateHasChanged();
+    }
+
+    private void Multiply()
+    {
+        result = firstNumber * secondNumber;
+        lastOperation = "multiply";
+        StateHasChanged();
+    }
+
+    private void Divide()
+    {
+        if (secondNumber != 0)
+        {
+            result = firstNumber / secondNumber;
+            lastOperation = "divide";
+        }
+        else
+        {
+            result = double.NaN;
+            lastOperation = "divide_error";
+        }
+        StateHasChanged();
+    }
+
+    private void ClearAll()
+    {
+        firstNumber = 0;
+        secondNumber = 0;
+        result = 0;
+        lastOperation = "";
+        StateHasChanged();
+    }
+
+    private string GetOperationText()
+    {
+        return lastOperation switch
+        {
+            "add" => $"{firstNumber} + {secondNumber} = {result:F2}",
+            "subtract" => $"{firstNumber} - {secondNumber} = {result:F2}",
+            "multiply" => $"{firstNumber} × {secondNumber} = {result:F2}",
+            "divide" => $"{firstNumber} ÷ {secondNumber} = {result:F2}",
+            "divide_error" => "Division by zero is not allowed!",
+            _ => "Enter numbers and select an operation"
+        };
+    }
+}
